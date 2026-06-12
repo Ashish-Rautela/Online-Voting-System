@@ -1,0 +1,284 @@
+/* ============================================================
+   National Election Portal - Global Stylesheet
+   ============================================================
+   This file establishes the foundational design system for the
+   entire application. It includes font imports, CSS custom
+   properties (design tokens), universal resets, base element
+   styles, and utility enhancements like custom scrollbars and
+   text selection styling.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. Google Font Import
+   ------------------------------------------------------------
+   We import the "Inter" typeface from Google Fonts. Inter is a
+   modern, highly legible sans-serif font designed specifically
+   for computer screens. We load weights 300 (light), 400
+   (regular), 500 (medium), 600 (semi-bold), and 700 (bold)
+   to support a full typographic hierarchy throughout the app.
+   ------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ------------------------------------------------------------
+   2. CSS Custom Properties (Design Tokens)
+   ------------------------------------------------------------
+   All design tokens are defined here on the :root pseudo-class,
+   making them globally accessible via var(--token-name). This
+   centralised approach ensures visual consistency and makes
+   theme changes trivial — update a value here and it propagates
+   everywhere.
+
+   Color palette:
+     --navy*        : Primary brand colors (deep blue tones
+                      evoking trust, authority, and government)
+     --white        : Pure white for backgrounds and text
+     --gray*        : Neutral grays for surfaces, borders, and
+                      secondary text
+     --success      : Green for positive feedback / confirmations
+     --error        : Red for error states and destructive actions
+     --warning      : Amber/yellow for cautionary messages
+     --text-primary : Main body text color (near-black)
+     --text-secondary: Muted text for labels and descriptions
+
+   Elevation & shape:
+     --shadow       : Subtle drop shadow for cards and containers
+     --shadow-lg    : Larger shadow for modals and elevated panels
+     --radius       : Default border radius for buttons, inputs
+     --radius-lg    : Larger radius for cards and dialogs
+
+   Motion:
+     --transition   : Default transition shorthand for hover and
+                      focus state changes (200ms ease curve)
+   ------------------------------------------------------------ */
+:root {
+  /* --- Primary Brand Colors (Navy) --- */
+  --navy: #1a237e;
+  --navy-light: #283593;
+  --navy-dark: #0d1642;
+
+  /* --- Neutral Colors --- */
+  --white: #ffffff;
+  --gray-light: #f5f5f5;
+  --gray: #e0e0e0;
+  --gray-dark: #757575;
+
+  /* --- Semantic / Feedback Colors --- */
+  --success: #2e7d32;
+  --error: #c62828;
+  --warning: #f57f17;
+
+  /* --- Text Colors --- */
+  --text-primary: #212121;
+  --text-secondary: #616161;
+
+  /* --- Elevation (Box Shadows) --- */
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+  /* --- Border Radii --- */
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  /* --- Transitions --- */
+  --transition: all 0.2s ease;
+}
+
+/* ------------------------------------------------------------
+   3. Universal Box-Sizing Reset
+   ------------------------------------------------------------
+   By default, CSS uses "content-box" sizing where padding and
+   borders are added ON TOP of the declared width/height. This
+   reset switches every element (including pseudo-elements) to
+   "border-box", meaning padding and borders are included
+   WITHIN the declared dimensions. This dramatically simplifies
+   layout calculations and prevents unexpected overflow issues.
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------
+   4. Base Body Styles
+   ------------------------------------------------------------
+   - Remove all default margin and padding from the body
+   - Apply the Inter font family with a sans-serif fallback
+   - Set the light gray background to provide subtle contrast
+     against white cards and containers
+   - Use the primary text color for readability
+   - Set a comfortable 1.6 line-height for body text
+   - Enable sub-pixel antialiasing on WebKit browsers for
+     smoother, crisper font rendering on macOS/iOS
+   ------------------------------------------------------------ */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--gray-light);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------
+   5. Smooth Scrolling
+   ------------------------------------------------------------
+   Enables native smooth scrolling behaviour for anchor links
+   and programmatic scroll actions (e.g., scrollIntoView). This
+   creates a polished feel when navigating between page sections
+   or scrolling to form errors.
+   ------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ------------------------------------------------------------
+   6. Heading Styles (h1 – h6)
+   ------------------------------------------------------------
+   All headings use the navy brand color to reinforce visual
+   hierarchy and brand identity. A tighter line-height of 1.2
+   keeps multi-line headings compact and visually balanced.
+   A small bottom margin provides consistent spacing before
+   the content that follows each heading.
+   ------------------------------------------------------------ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+/* ------------------------------------------------------------
+   7. Anchor / Link Styles
+   ------------------------------------------------------------
+   Links are styled in the navy brand color with no underline
+   for a clean, modern appearance. A smooth transition is
+   applied so that the hover colour change feels intentional
+   and polished rather than abrupt.
+   ------------------------------------------------------------ */
+a {
+  color: var(--navy);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+/* ------------------------------------------------------------
+   8. Anchor Hover State
+   ------------------------------------------------------------
+   On hover, links shift to the lighter navy variant, giving
+   the user clear visual feedback that the element is
+   interactive without relying on underlines.
+   ------------------------------------------------------------ */
+a:hover {
+  color: var(--navy-light);
+}
+
+/* ------------------------------------------------------------
+   9. Responsive Images
+   ------------------------------------------------------------
+   Prevent images from overflowing their containers by capping
+   their width at 100% of the parent. Height is set to auto
+   to preserve the original aspect ratio and avoid distortion.
+   ------------------------------------------------------------ */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ------------------------------------------------------------
+   10. Button Base Styles
+   ------------------------------------------------------------
+   Buttons inherit the page's font family so they match the
+   rest of the UI instead of falling back to the browser's
+   default system font. The pointer cursor provides a clear
+   affordance that the element is clickable.
+   ------------------------------------------------------------ */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------
+   11. Form Element Base Styles
+   ------------------------------------------------------------
+   Inputs, textareas, and selects inherit the page font family
+   for visual consistency. A base font-size of 1rem (16px at
+   default zoom) ensures readability and prevents iOS Safari
+   from auto-zooming into form fields on focus.
+   ------------------------------------------------------------ */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* ------------------------------------------------------------
+   12. Text Selection Styling
+   ------------------------------------------------------------
+   When a user highlights text on the page, the selection
+   uses the navy brand color as the background with white text.
+   This small detail reinforces brand identity and provides a
+   more polished, intentional feel compared to the browser's
+   default blue selection highlight.
+   ------------------------------------------------------------ */
+::selection {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* ------------------------------------------------------------
+   13. Custom Scrollbar Styling (WebKit Browsers)
+   ------------------------------------------------------------
+   Customises the scrollbar in Chrome, Edge, Safari, and other
+   WebKit/Blink-based browsers:
+
+   - The scrollbar track (background) is set to the light gray
+     surface color so it blends with the page background.
+   - The scrollbar thumb (draggable handle) uses the navy brand
+     color with rounded corners for a sleek, modern look.
+   - On hover, the thumb lightens to navy-light, providing
+     interactive feedback.
+   - The scrollbar width is kept slim (8px) to avoid taking up
+     excessive screen real estate while remaining easy to grab.
+
+   Note: Firefox uses `scrollbar-width` and `scrollbar-color`
+   properties (non-WebKit), which are also included below for
+   broader cross-browser support.
+   ------------------------------------------------------------ */
+
+/* --- Scrollbar track (the background/gutter) --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* --- Scrollbar track background --- */
+::-webkit-scrollbar-track {
+  background: var(--gray-light);
+}
+
+/* --- Scrollbar thumb (the draggable handle) --- */
+::-webkit-scrollbar-thumb {
+  background: var(--navy);
+  border-radius: 4px;
+}
+
+/* --- Scrollbar thumb hover state --- */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--navy-light);
+}
+
+/* --- Firefox scrollbar support --- */
+/* Firefox uses these standardised properties instead of the
+   WebKit pseudo-elements above. "thin" sets a slim scrollbar,
+   and the two color values define thumb and track colors
+   respectively. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy) var(--gray-light);
+}
